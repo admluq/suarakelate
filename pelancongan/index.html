@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mari Kelate. SuaraKelate</title>
+<link rel="icon" type="image/svg+xml" href="../brand/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Inter:wght@400;500;600&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+<style>
+/* SuaraKelate subpage: same tokens and type as the main page; editorial sections, no water canvas. */
+:root{
+ --bg:#ffffff;--ink:#071525;--soft:#56606c;--line:#e4e8ec;--panel:#f4f6f8;
+ --teal:#1c6e8c;--red:#e0000b;--red-ink:#ffffff;--navy:#071525;--alert:#c0200f;
+ --logo-l:block;--logo-d:none;
+ --f-head:"Outfit",system-ui,sans-serif;--f-body:"Inter",system-ui,sans-serif;--f-btn:"Merriweather",Georgia,serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#09111a;--ink:#edf1f5;--soft:#9aa6b2;--line:#1c2733;--panel:#0f1822;--teal:#4aaccc;--red:#ff2331;--navy:#050d17;--alert:#ff7a5c;--logo-l:none;--logo-d:block;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#09111a;--ink:#edf1f5;--soft:#9aa6b2;--line:#1c2733;--panel:#0f1822;--teal:#4aaccc;--red:#ff2331;--navy:#050d17;--alert:#ff7a5c;--logo-l:none;--logo-d:block;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 var(--f-body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-head);font-weight:600;letter-spacing:-.018em;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(36px,4.8vw,62px)}
+p{margin:0 0 18px;max-width:58ch}
+a{color:var(--teal)}
+.in{max-width:1280px;margin:0 auto;padding-left:max(clamp(20px,4vw,48px),env(safe-area-inset-left,0px));padding-right:max(clamp(20px,4vw,48px),env(safe-area-inset-right,0px))}
+.sec{padding-block:clamp(72px,10vw,150px)}
+.tint{background:var(--panel)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 32px;border-radius:10px;font:700 15px var(--f-btn);text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:background .25s,color .25s,transform .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.fill{background:var(--red);color:var(--red-ink)}
+.btn.ghost{border-color:currentColor;color:var(--ink);background:transparent}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.nav{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:11;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.nav .in{display:flex;align-items:center;gap:16px;padding-block:8px}
+.mark{display:block;text-decoration:none;margin-right:auto;flex:none}
+.mark img{display:block;height:44px;width:auto}
+.mark .ll{display:var(--logo-l)}.mark .ld{display:var(--logo-d)}
+.links{display:flex;gap:34px;margin-right:auto}
+.links a{color:inherit;text-decoration:none;font:500 15px var(--f-body);padding:6px 0;background:linear-gradient(currentColor,currentColor) left bottom/0 1.5px no-repeat;transition:background-size .3s}
+.links a:hover,.links a[aria-current]{background-size:100% 1.5px}
+.nav .btn{min-height:48px}
+.phero{padding-top:calc(env(safe-area-inset-top,0px) + clamp(120px,14vw,170px));padding-bottom:clamp(64px,8vw,110px)}
+.lbl{font:500 13px var(--f-body);letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin:0 0 18px}
+.phero h1{font-size:clamp(50px,7.2vw,98px);line-height:1.02;max-width:11ch}
+.lead{font-size:clamp(17px,1.4vw,20px);max-width:46ch;margin:22px 0 32px;color:var(--soft)}
+.btns{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,7vw,112px);align-items:center}
+.split.top{align-items:start}
+.split h2{margin-bottom:30px}
+.split p{color:var(--soft)}
+.split p.big{font:400 clamp(21px,2vw,27px)/1.45 var(--f-head);color:var(--ink)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-block:1px solid var(--line)}
+.fig{padding:38px 28px 34px;border-left:1px solid var(--line)}
+.fig:first-child{border-left:0;padding-left:0}
+.fig b{display:block;font:500 clamp(36px,4.2vw,60px)/1 var(--f-head);color:var(--teal);white-space:nowrap;letter-spacing:-.03em}
+.fig span{display:block;margin-top:16px;font-size:15.5px;line-height:1.55}
+.fig small{display:block;margin-top:10px;color:var(--soft);font-size:12.5px}
+.pill{align-self:start;font-size:12px;font-weight:600;padding:3px 11px;border-radius:999px;white-space:nowrap}
+.p-miss{background:#ffe0d4;color:#8a2b10}.p-now{background:var(--navy);color:#fff}.p-verify{background:#e8edf0;color:#3d4b55}
+.dl{display:grid;border-top:1px solid var(--line)}
+.dr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.dr .pd{font:600 clamp(30px,3.6vw,46px)/1 var(--f-head);letter-spacing:-.02em}
+.dr s{text-decoration-thickness:3px;text-decoration-color:var(--red)}
+.dr small{grid-column:1;color:var(--soft);font-size:14px}
+.dr .pill{grid-row:1/3;grid-column:2;align-self:center}
+.since{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:30px 0 0;color:var(--soft)}
+.since b{font:600 clamp(52px,6.4vw,84px)/1 var(--f-head);color:var(--red);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.cond{list-style:none;padding:0;margin:28px 0 0;border-top:1px solid var(--line);max-width:34em}
+.cond li{padding:14px 0 14px 32px;border-bottom:1px solid var(--line);position:relative;font-weight:500}
+.cond li::before{content:"\2715";position:absolute;left:4px;color:var(--alert)}
+.dem{list-style:none;padding:0;margin:0;counter-reset:d}
+.dem li{counter-increment:d;display:grid;grid-template-columns:3.2em minmax(0,1fr);padding:30px 0;border-top:1px solid var(--line);font:500 clamp(22px,2.1vw,29px)/1.3 var(--f-head)}
+.dem li:last-child{border-bottom:1px solid var(--line)}
+.dem li::before{content:"0" counter(d);grid-row:span 2;font:500 17px/2.2 var(--f-head);color:var(--teal)}
+.dem li small{display:block;font:400 15.5px/1.6 var(--f-body);color:var(--soft);margin-top:8px}
+.stickyhead{position:sticky;top:calc(env(safe-area-inset-top,0px) + 110px)}
+form{display:grid;gap:18px;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3.4vw,42px);box-shadow:0 30px 60px -40px rgba(8,40,52,.35)}
+.g2,.g4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+label{display:grid;gap:7px;font-weight:500;font-size:14px;line-height:1.5}
+input,select,textarea{font:16px var(--f-body);min-height:52px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--teal)}
+textarea{min-height:150px;resize:vertical}
+.chk{display:flex;gap:12px;align-items:flex-start;font-weight:400}
+.chk input{width:20px;min-height:20px;height:20px;margin-top:1px;flex:none;accent-color:var(--teal)}
+.out{display:none;gap:12px}
+.out.show{display:grid}
+.hint{font-size:14px;color:var(--soft);margin:0}
+.err{color:var(--alert);font-size:14px;font-weight:500;margin:0}
+.err:empty{display:none}
+.tl{list-style:none;padding:0;margin:0;border-left:1px solid var(--line)}
+.tl li{padding:0 0 36px 32px;position:relative;color:var(--soft)}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-6px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 5px color-mix(in srgb,var(--teal) 18%,transparent)}
+.tl li.todo::before{background:var(--bg);border:2px solid var(--teal)}
+.tl time{font:500 19px var(--f-head);display:block;color:var(--ink);margin-bottom:4px}
+.ctr{text-align:center}
+.ctr p{margin:26px auto 0;color:var(--soft);max-width:62ch}
+.src{columns:2 24em;column-gap:64px;padding:0;margin:56px 0 0;list-style:none;font-size:14.5px}
+.src li{break-inside:avoid;border-top:1px solid var(--line);padding:12px 0}
+.src a{color:var(--ink);text-decoration:none}
+.src a::after{content:" \2197";color:var(--teal)}
+.src a:hover{color:var(--teal)}
+.cite{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:3px;text-decoration-thickness:1px}
+.cite::after{content:"\00a0\2197"}
+footer{background:var(--navy);color:#b8c4d2;font-size:14.5px;padding-block:clamp(64px,8vw,110px) 48px}
+footer .grid{display:grid;grid-template-columns:auto minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:start}
+footer .flogo{width:clamp(180px,20vw,260px);height:auto;display:block}
+footer h3{color:#fff;margin-bottom:16px;font-size:20px;font-weight:500}
+footer a{color:#fff}
+footer .base{margin-top:64px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:13px;color:#8593a3}
+footer .base i{display:inline-block;width:36px;height:3px;border-radius:2px;background:#e0000b;vertical-align:middle;margin-right:10px}
+@media(max-width:960px){
+ .links{display:none}
+ .split,footer .grid{grid-template-columns:minmax(0,1fr)}
+ footer .flogo{width:200px}
+ .stickyhead{position:static}
+ .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fig{padding:28px 18px}.fig:nth-child(odd){border-left:0;padding-left:0}.fig:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media(max-width:600px){
+ .g2,.g4{grid-template-columns:minmax(0,1fr)}
+ .mark img{height:36px}
+ .nav .btn{min-height:44px;padding:0 22px}
+ .phero .btns .btn{flex:1 1 100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+.plane{display:grid;gap:0;border-top:1px solid var(--line)}
+.pl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.pl b{font:600 clamp(30px,3.4vw,44px)/1 var(--f-head);letter-spacing:-.02em;white-space:nowrap}
+.pl span{color:var(--soft);font-size:15px}
+.pl small{grid-column:1/3;font-size:13px;color:var(--soft)}
+.ask{font:600 clamp(22px,2.2vw,30px)/1.3 var(--f-head);color:var(--ink);margin-top:28px;max-width:24ch}
+
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.tc{display:flex;flex-direction:column;gap:12px;min-height:240px;padding:clamp(24px,2.6vw,34px);border-radius:22px;text-decoration:none;color:#fff;transition:transform .25s}
+a.tc:hover{transform:translateY(-3px)}
+.tc small{font:500 13px var(--f-body);letter-spacing:.18em;text-transform:uppercase}
+.tc h3{color:inherit;margin:0;font-size:clamp(24px,2.4vw,30px);font-weight:600}
+.tc p{margin:0;font-size:15.5px;line-height:1.6}
+.tc .go{margin-top:auto;font:600 16px var(--f-head)}
+.tc .pill{align-self:flex-start}
+.tc.air{background:var(--teal)}.tc.air p{color:#e3f1f5}.tc.air .pill{background:#fff;color:#145068}
+.tc.infra{background:#14304a}.tc.infra p{color:#c9d3de}.tc.infra .pill{background:var(--red);color:#fff}
+.tc.soon{background:transparent;border:1.5px dashed rgba(255,255,255,.28)}.tc.soon p{color:#b8c4d2}
+.tc[aria-current]{outline:2px solid #fff;outline-offset:4px}
+footer .fmas{margin-bottom:clamp(56px,7vw,96px);padding-bottom:clamp(48px,6vw,80px);border-bottom:1px solid rgba(255,255,255,.12)}
+footer .fmas>h3{font-size:clamp(26px,3vw,38px);font-weight:600;margin:0}
+@media(max-width:960px){.tri{grid-template-columns:minmax(0,1fr)}.tc{min-height:0}}
+
+.rec{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.rec li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.rec time{font:600 15px var(--f-head);color:var(--teal);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rec p{margin:0;max-width:none;color:var(--ink);font-size:15.5px;line-height:1.6}
+.rec small{display:block;color:var(--soft);font-size:13px;margin-top:4px}
+.rec small a{color:var(--teal)}
+.rech{font-size:clamp(22px,2.2vw,28px);margin:0 0 20px}
+.recs{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(36px,6vw,88px);margin-top:56px;align-items:start}
+@media(max-width:960px){.recs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.rec li{grid-template-columns:minmax(0,1fr)}}
+
+.tc.tour{background:#7a4a1e;border:0}.tc.tour p{color:#f1dfc9}.tc.tour .pill{background:#fff;color:#7a4a1e}
+
+/* google form card */
+.gform{display:grid;gap:18px;justify-items:start;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:clamp(26px,3.6vw,46px);box-shadow:0 30px 60px -40px rgba(8,40,52,.35)}
+.gform h3{font-size:clamp(26px,2.6vw,34px)}
+.gform p{margin:0;color:var(--soft)}
+.gform .lbl{margin:0}
+.gform .gf{width:100%;height:1700px;border:0;border-radius:12px;background:var(--panel)}
+@media(max-width:600px){.gform .gf{height:1950px}}
+</style>
+</head>
+<body>
+<div class="nav" id="nav"><div class="in">
+<a class="mark" href="../index.html" aria-label="SuaraKelate, laman utama">
+<img class="ll" src="../brand/horizontal.svg" alt="SuaraKelate" width="216" height="64">
+<img class="ld" src="../brand/horizontal-dark.svg" alt="" width="216" height="64">
+</a>
+<nav class="links" aria-label="Menu"><a href="../index.html#air">Air</a><a href="../stesen-bas/index.html">Stesen bas</a><a href="../pelancongan/index.html" aria-current="page">Pelancongan</a><a href="#tentang">Tentang</a></nav>
+<a class="btn fill" href="#aduan">Buat aduan</a>
+</div></div>
+
+<header class="phero" id="top"><div class="in split">
+<div>
+<p class="lbl">Masalah 3 &middot; Pelancongan</p>
+<h1>Mari Kelate. Nok tengok airport jah ko?</h1>
+<p class="lead">Lapangan terbang baharu sudah siap. Empat juta penumpang setahun boleh masuk. Bila pelancong keluar dari terminal, apa yang menunggu mereka?</p>
+<div class="btns"><a class="btn fill" href="#aduan">Buat aduan</a><a class="btn ghost" href="#sokong">Sokong tuntutan</a></div>
+</div>
+<div>
+<div class="plane">
+<div class="pl"><b>RM440 juta</b><span>naik taraf lapangan terbang</span><small><a class="cite" href="https://berita.rtm.gov.my/?p=620735" target="_blank" rel="noopener">Dirasmikan Perdana Menteri, April 2026</a></small></div>
+<div class="pl"><b>4 juta</b><span>kapasiti penumpang setahun, dari 1.5 juta</span><small><a class="cite" href="https://berita.rtm.gov.my/?p=581169" target="_blank" rel="noopener">Menteri Pengangkutan, Mac 2026</a></small></div>
+<div class="pl"><b>1.7 juta</b><span>penumpang melalui LTSIP pada 2025</span><small><a class="cite" href="https://berita.rtm.gov.my/nasional/senarai-berita-nasional/senarai-artikel/lapangan-terbang-sultan-ismail-petra-siap-dinaik-taraf-beroperasi-sepenuhnya-esok/" target="_blank" rel="noopener">RTM, Mac 2026</a></small></div>
+</div>
+<p class="ask">Pintu sudah dibuka luas. Destinasinya bila nak siap?</p>
+</div>
+</div></header>
+
+<section class="sec tint" id="angka"><div class="in">
+<div class="ctr"><h2>Angka yang tak sepadan</h2><p>Kerajaan negeri umum angka pelancong yang besar. Tetapi angka itu sukar disemak tanpa data hotel dan perbelanjaan.</p></div>
+<div class="figs" style="margin-top:56px">
+<div class="fig"><b>10.5 juta</b><span>kedatangan pelancong pada 2024, menurut exco pelancongan negeri</span><small><a class="cite" href="https://bernama.com/en/news.php/crime_courts/news.php?id=2457329" target="_blank" rel="noopener">Bernama, Ogos 2025</a></small></div>
+<div class="fig"><b>595,000</b><span>pelancong asing pada 2024. Sasaran 2025: satu juta</span><small><a class="cite" href="https://bernama.com/en/news.php/crime_courts/news.php?id=2457329" target="_blank" rel="noopener">Bernama, Ogos 2025</a></small></div>
+<div class="fig"><b>1</b><span>pelancong asing ke homestay Kelantan pada Mei 2025</span><small><a class="cite" href="https://www.thestar.com.my/news/nation/2026/10/21/efforts-to-boost-foreign-tourists-at-kelantan-homestays-to-be-stepped-up-says-ministry" target="_blank" rel="noopener">Kementerian Pelancongan, Oktober 2026</a></small></div>
+<div class="fig"><b>0.8%</b><span>penumpang LTSIP yang antarabangsa, Januari hingga April 2026</span><small><a class="cite" href="https://www.utusan.com.my/ekonomi/2026/05/lapangan-terbang-sultan-ismail-petra-kendali-lebih-setengah-juta-penumpang/" target="_blank" rel="noopener">4,562 daripada 562,081. Utusan, Mei 2026</a></small></div>
+</div>
+</div></section>
+
+<section class="sec" id="kisah"><div class="in split top">
+<div class="stickyhead">
+<h2>Singgah, kemudian pergi</h2>
+<p class="big">Penganalisis bertanya sama ada Kelantan hanya jadi tempat singgah sebelum pelancong ke Pulau Perhentian dan Redang.</p>
+</div>
+<div>
+<p><a class="cite" href="https://www.bharian.com.my/amp/rencana/lain-lain/2026/07/1584449/bhplus" target="_blank" rel="noopener">Berita Harian, Julai 2026</a>: majoriti pelawat ke Kelantan ialah pelancong domestik.</p>
+<p><a class="cite" href="https://www.bernama.com/en/general/news.php?id=2613441" target="_blank" rel="noopener">Sultan Kelantan, September 2026</a> menyeru kerajaan negeri memperhebat usaha menarik pelancong antarabangsa dan membangunkan produk pelancongan berimpak tinggi.</p>
+<p><a class="cite" href="https://focusmalaysia.my/?p=216712" target="_blank" rel="noopener">Focus Malaysia</a> mempersoal angka pelancong negeri. Tanpa kadar penghunian hotel, angka sebesar itu sukar dipercayai.</p>
+<p><a class="cite" href="https://www.sinarharian.com.my/article/282326/edisi/kelantan/rancakkan-kembali-industri-pelancongan" target="_blank" rel="noopener">Pengusaha pelancongan</a> sendiri meminta dana untuk kemudahan asas seperti tandas di tempat tarikan.</p>
+</div>
+</div></section>
+
+<section class="sec tint" id="rekod"><div class="in split top">
+<div class="stickyhead">
+<h2>Rekod janji dan angka</h2>
+<p>Sasaran demi sasaran. Program demi program. Ini rekodnya, ikut tarikh. Klik sumber untuk baca laporan asal.</p>
+</div>
+<ol class="rec">
+<li><time>2020</time><p>Tahun Melawat Kelantan 2020: sasaran 20,000 pelancong domestik seminggu. RM5 juta untuk naik taraf produk.<small><a class="cite" href="https://www.kosmo.com.my/?p=58567" target="_blank" rel="noopener">Kosmo</a></small></p></li>
+<li><time>Nov 2024</time><p>Exco Pelancongan cadang pelancongan musim tengkujuh dengan pakej main hujan.<small><a class="cite" href="https://www.malaysiakini.com/news/725798" target="_blank" rel="noopener">Malaysiakini</a></small></p></li>
+<li><time>Feb 2025</time><p>Pusat Maklumat Pelancongan sasar 50,000 pelancong Indonesia.<small><a class="cite" href="https://www.bernama.com/en/news.php?id=2395653" target="_blank" rel="noopener">Bernama</a></small></p></li>
+<li><time>Apr 2025</time><p>Tourism Malaysia: Kelantan antara negeri kurang aktif memohon geran promosi pelancongan.<small><a class="cite" href="https://www.bernama.com/en/news.php?id=2414712" target="_blank" rel="noopener">Bernama</a></small></p></li>
+<li><time>Ogos 2025</time><p>595,000 pelancong asing pada 2024. Sasaran 2025: satu juta.<small><a class="cite" href="https://bernama.com/en/news.php/crime_courts/news.php?id=2457329" target="_blank" rel="noopener">Bernama</a></small></p></li>
+<li><time>Jan 2026</time><p>Sasaran 12 juta pelancong, 52 program. Exco akui 90% pelancong domestik. Ramai pelancong asing hanya transit ke Pulau Perhentian.<small><a class="cite" href="https://www.bharian.com.my/amp/berita/nasional/2026/01/1491473/bhplus" target="_blank" rel="noopener">Berita Harian</a></small></p></li>
+<li><time>Mac 2026</time><p>Terminal baharu LTSIP beroperasi penuh. Kapasiti naik dari 1.5 juta ke 4 juta penumpang.<small><a class="cite" href="https://berita.rtm.gov.my/?p=581169" target="_blank" rel="noopener">RTM</a></small></p></li>
+<li><time>Apr 2026</time><p>Perdana Menteri rasmikan terminal. Projek bernilai RM440 juta.<small><a class="cite" href="https://berita.rtm.gov.my/?p=620735" target="_blank" rel="noopener">RTM</a></small></p></li>
+<li><time>Jan hingga Apr 2026</time><p>562,081 penumpang di LTSIP. Hanya 4,562 penumpang antarabangsa.<small><a class="cite" href="https://www.utusan.com.my/ekonomi/2026/05/lapangan-terbang-sultan-ismail-petra-kendali-lebih-setengah-juta-penumpang/" target="_blank" rel="noopener">Utusan</a></small></p></li>
+<li><time>Jun 2026</time><p>Penerbangan sulung Jakarta ke Kota Bharu bawa 118 pelancong. Empat kali seminggu.<small><a class="cite" href="https://bernama.com/misc/rss/news.php?id=2569338" target="_blank" rel="noopener">Bernama</a></small></p></li>
+<li><time>Sep 2026</time><p>Sultan Kelantan seru kerajaan negeri perhebat usaha tarik pelancong antarabangsa dan bina produk berimpak tinggi.<small><a class="cite" href="https://www.bernama.com/en/news.php/?id=2613441" target="_blank" rel="noopener">Bernama</a></small></p></li>
+<li><time>Okt 2026</time><p>Program homestay: hanya seorang pelancong asing pada Mei 2025.<small><a class="cite" href="https://www.thestar.com.my/news/nation/2026/10/21/efforts-to-boost-foreign-tourists-at-kelantan-homestays-to-be-stepped-up-says-ministry" target="_blank" rel="noopener">The Star</a></small></p></li>
+</ol>
+</div></section>
+
+<section class="sec" id="tuntutan"><div class="in split top">
+<div class="stickyhead">
+<h2>Ini yang rakyat Kelate nak</h2>
+<p>Ditujukan kepada Kerajaan Negeri Kelantan.</p>
+</div>
+<ol class="dem">
+<li>Terbitkan data pelancong sebenar.<small>Kadar penghunian hotel, pelancong asing dan perbelanjaan, setiap suku tahun.</small></li>
+<li>Bangunkan tarikan, bukan sekadar program.<small>Pelan produk pelancongan dengan tarikh siap yang jelas.</small></li>
+<li>Sambung lapangan terbang ke tarikan.<small>Pengangkutan dari LTSIP dan stesen ECRL terus ke destinasi.</small></li>
+<li>Kemudahan asas dahulu.<small>Tandas, tempat letak kereta dan papan tanda di setiap tempat tarikan.</small></li>
+</ol>
+</div></section>
+
+<section class="sec tint" id="aduan"><div class="in split top">
+<div class="stickyhead">
+<h2>Apa pelancong jumpa bila sampai?</h2>
+<p>Tempat tarikan terbiar. Tandas rosak. Tiada pengangkutan dari lapangan terbang. Laporkan apa yang anda lihat sendiri.</p>
+<p>Ambil gambar. Isi borang ini. Setiap aduan disahkan sebelum diterbitkan.</p>
+</div>
+<div class="gform">
+<p class="lbl">Borang aduan pelancongan</p>
+<h3>Apa yang anda jumpa di lapangan?</h3>
+<p>Isi borang aduan SuaraKelate di bawah. Setiap aduan masuk terus ke pangkalan data kami dan dikira ikut jajahan.</p>
+<iframe class="gf" src="https://docs.google.com/forms/d/e/1FAIpQLSe3Yzbgy7zGnfndCn42CZFk6Uo39nHGtVNhj_XsSkQe9IgxaA/viewform?embedded=true" title="Borang aduan pelancongan SuaraKelate" loading="lazy">Memuatkan borang</iframe>
+<p class="hint">Borang tidak keluar? <a href="https://forms.gle/BF66g4EEC9nZ2qcW7" target="_blank" rel="noopener">Buka borang di tab baharu</a>.</p>
+<p class="hint">Simpan gambar dan video anda. Kami akan hubungi anda untuk bukti sebelum aduan diterbitkan.</p>
+</div>
+<form id="cf" novalidate hidden style="display:none">
+<div class="g2">
+<label for="c-daerah">Jajahan<select id="c-daerah" required><option value="">Pilih jajahan</option></select></label>
+<label for="c-lokasi">Tempat atau tarikan<input id="c-lokasi" required autocomplete="off"></label>
+</div>
+<label for="c-jenis">Jenis aduan<select id="c-jenis" required><option value="">Pilih</option><option>Kemudahan rosak</option><option>Tiada kemudahan asas</option><option>Tempat tarikan terbiar</option><option>Tiada pengangkutan ke tarikan</option><option>Kebersihan</option><option>Lain</option></select></label>
+<label for="c-isi">Apa yang berlaku<textarea id="c-isi" required></textarea></label>
+<div class="g2">
+<label for="c-siapa">Anda ialah<select id="c-siapa" required><option value="">Pilih</option><option>Penduduk</option><option>Pengusaha pelancongan</option><option>Pelancong</option><option>Lain</option></select></label>
+<label for="c-nama">Nama<input id="c-nama" required autocomplete="name"></label>
+</div>
+<label for="c-tel">No. telefon<input id="c-tel" type="tel" required autocomplete="tel"></label>
+<label class="chk"><input type="checkbox" id="c-pdpa" required>Saya bersetuju maklumat ini digunakan untuk kempen SuaraKelate, seperti dalam notis privasi di bawah.</label>
+<p class="err" id="c-err" aria-live="polite"></p>
+<button class="btn fill" type="submit">Sediakan aduan</button>
+<div class="out" id="c-out">
+<label for="c-msg">Aduan anda<textarea id="c-msg" readonly></textarea></label>
+<div class="btns"><a class="btn fill" id="c-wa" href="#" target="_blank" rel="noopener">Hantar melalui WhatsApp</a><button class="btn ghost" type="button" id="c-copy">Salin aduan</button></div>
+<p class="hint">Sertakan gambar tempat tersebut dalam mesej WhatsApp yang sama.</p>
+</div>
+</form>
+</div></section>
+
+<section class="sec" id="sokong"><div class="in split">
+<div>
+<h2>Kelate layak lebih dari airport</h2>
+<p class="big">Tambah nama anda. Biar mereka nampak rakyat mahu pelancongan yang sebenar.</p>
+<p>Jumlah sokongan akan diumumkan bersama surat tuntutan.</p>
+</div>
+<form id="sf" novalidate>
+<div class="g2">
+<label for="s-nama">Nama<input id="s-nama" required autocomplete="name"></label>
+<label for="s-daerah">Jajahan<select id="s-daerah" required><option value="">Pilih jajahan</option></select></label>
+</div>
+<label class="chk"><input type="checkbox" id="s-pdpa" required>Saya bersetuju nama dan jajahan saya dikira dalam jumlah sokongan.</label>
+<p class="err" id="s-err" aria-live="polite"></p>
+<button class="btn fill" type="submit">Saya sokong</button>
+<div class="out" id="s-out">
+<label for="s-msg">Mesej sokongan<textarea id="s-msg" readonly style="min-height:90px"></textarea></label>
+<div class="btns"><a class="btn fill" id="s-wa" href="#" target="_blank" rel="noopener">Hantar melalui WhatsApp</a><button class="btn ghost" type="button" id="s-copy">Salin mesej</button></div>
+</div>
+</form>
+</div></section>
+
+<footer id="tentang"><div class="in">
+<div class="fmas" id="masalah">
+<h3>Tiga masalah rakyat Kelate</h3>
+<div class="tri">
+<a class="tc air" href="../index.html#air"><small>Masalah 1</small><span class="pill">Kempen aktif</span><h3>Air bersih</h3><p>Paip kering. Air keruh. Bil tetap sampai setiap bulan.</p><span class="go">Rakyat Kelate nak air &rarr;</span></a>
+<a class="tc infra" href="../stesen-bas/index.html"><small>Masalah 2</small><span class="pill">Kempen aktif</span><h3>Infrastruktur</h3><p>Bermula dengan stesen bas. KB Sentral dijanji siap tiga kali. Terminal sementara masih digunakan.</p><span class="go">Bilo nok siap? &rarr;</span></a>
+<a class="tc tour" href="../pelancongan/index.html" aria-current="page"><small>Masalah 3</small><span class="pill">Kempen aktif</span><h3>Pelancongan</h3><p>Lapangan terbang baharu sudah siap. Bila pelancong keluar dari terminal, apa yang menunggu mereka?</p><span class="go">Nok tengok airport jah ko? &rarr;</span></a>
+</div>
+</div>
+<div class="grid">
+<img class="flogo" src="../brand/stacked-dark.svg" alt="SuaraKelate" width="260" height="183">
+<div>
+<h3>Tentang SuaraKelate</h3>
+<p>SuaraKelate ialah platform isu rakyat Kelantan. Kempen ini dianjurkan oleh Skuad Peduli Tumpat.</p>
+<p>Setiap angka ada sumbernya. Setiap laporan penduduk disahkan sebelum diterbitkan.</p>
+</div>
+<div>
+<h3>Notis privasi</h3>
+<p>Maklumat anda digunakan untuk kempen ini sahaja. Nama dan nombor telefon tidak akan diterbitkan. Data kawasan dipaparkan secara agregat selepas disahkan. Anda boleh minta maklumat anda dipadam pada sebarang masa.</p>
+</div>
+</div>
+<div class="base"><span><i></i>Suara rakyat Kelantan.</span><span>Air bersih. Infrastruktur. Pelancongan.</span></div>
+</div></footer>
+<script>
+{
+const $ = id => document.getElementById(id);
+const WA = ''; // Nombor WhatsApp kempen, contoh '60123456789'.
+const D = ['Kota Bharu','Pasir Mas','Tumpat','Bachok','Pasir Puteh','Machang','Tanah Merah','Kuala Krai','Gua Musang','Jeli'];
+const opts = D.map(d => `<option>${d}</option>`).join('');
+const waLink = t => (WA ? `https://wa.me/${WA}` : 'https://wa.me/') + '?text=' + encodeURIComponent(t);
+const copy = (ta, btn) => {
+ navigator.clipboard.writeText(ta.value).then(() => { btn.textContent = 'Disalin'; setTimeout(() => btn.textContent = btn.dataset.t, 1800); })
+ .catch(() => { ta.select(); btn.textContent = 'Pilih dan salin teks di atas'; });
+};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('c-daerah').insertAdjacentHTML('beforeend', opts);
+$('c-copy').dataset.t = $('c-copy').textContent;
+$('cf').addEventListener('submit', e => {
+ e.preventDefault();
+ const v = k => $(k).value.trim();
+ const miss = ['c-daerah','c-lokasi','c-jenis','c-isi','c-siapa','c-nama','c-tel'].filter(k => !v(k));
+ if (miss.length) { $('c-err').textContent = 'Sila lengkapkan semua ruangan yang diperlukan.'; $(miss[0]).focus(); return; }
+ if (!$('c-pdpa').checked) { $('c-err').textContent = 'Sila tandakan persetujuan privasi.'; return; }
+ $('c-err').textContent = '';
+ const t = ['ADUAN PELANCONGAN SUARAKELATE',
+  'Jajahan: ' + v('c-daerah'),
+  'Tempat: ' + v('c-lokasi'),
+  'Jenis aduan: ' + v('c-jenis'),
+  'Apa yang berlaku: ' + v('c-isi'),
+  'Saya: ' + v('c-siapa'),
+  'Nama: ' + v('c-nama'),
+  'Telefon: ' + v('c-tel'),
+  'Persetujuan privasi: Ya',
+  'Gambar disertakan.'].join('\n');
+ $('c-msg').value = t;
+ $('c-wa').href = waLink(t);
+ $('c-out').classList.add('show');
+ $('c-msg').scrollIntoView({block:'nearest'});
+});
+$('c-copy').addEventListener('click', () => copy($('c-msg'), $('c-copy')));
+$('s-daerah').insertAdjacentHTML('beforeend', opts);
+$('s-copy').dataset.t = $('s-copy').textContent;
+$('sf').addEventListener('submit', e => {
+ e.preventDefault();
+ const n = $('s-nama').value.trim(), d = $('s-daerah').value;
+ if (!n || !d) { $('s-err').textContent = 'Sila isi nama dan jajahan.'; return; }
+ if (!$('s-pdpa').checked) { $('s-err').textContent = 'Sila tandakan persetujuan.'; return; }
+ $('s-err').textContent = '';
+ const t = `Saya ${n} dari ${d}. Mari Kelate, bukan airport jah. Saya sokong empat tuntutan pelancongan SuaraKelate.`;
+ $('s-msg').value = t;
+ $('s-wa').href = waLink(t);
+ $('s-out').classList.add('show');
+});
+$('s-copy').addEventListener('click', () => copy($('s-msg'), $('s-copy')));
+
+}
+</script>
+</body>
+</html>
