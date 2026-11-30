@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/air", "destination": "/index.html" },
+    { "source": "/bas", "destination": "/stesen-bas/index.html" },
+    { "source": "/airport", "destination": "/pelancongan/index.html" }
+  ]
+}
