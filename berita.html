@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Berita — Suara Kelate</title>
+  <meta name="description" content="Semua berita dan artikel terkini dari Suara Kelate.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-root="." data-page="berita">
+
+  <main class="wrap">
+    <section class="hero" style="padding-bottom:16px">
+      <p class="eyebrow">Arkib</p>
+      <h1>Semua Berita</h1>
+      <p class="lead">Pilih kategori untuk tapis artikel.</p>
+    </section>
+    <section style="padding-top:0">
+      <div class="filters" id="penapis" role="group" aria-label="Tapis kategori"></div>
+      <div class="grid" id="semua"></div>
+    </section>
+  </main>
+
+  <script src="assets/posts.js"></script>
+  <script src="assets/main.js"></script>
+</body>
+</html>
