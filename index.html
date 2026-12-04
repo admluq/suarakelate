@@ -275,6 +275,69 @@ footer .tc.soon p{color:#b8c4d2}
 
 </head>
 <body>
+<!-- Skrin pembukaan dan pemain lagu: halaman utama sahaja. Ditunjukkan oleh JS; tanpa JS laman dibuka seperti biasa. -->
+<style>
+.sk-open{display:none;position:fixed;inset:0;z-index:50;place-items:center;padding:24px;background:radial-gradient(120% 90% at 70% 10%,#1f6f8b 0,#0e3a4d 45%,#071525 100%);color:#fff;text-align:center}
+.sk-on .sk-open{display:grid}
+.sk-on body{overflow:hidden}
+.sk-open .sk-in{display:grid;justify-items:center;gap:26px;max-width:520px}
+.sk-open img{width:min(240px,60vw);height:auto}
+.sk-open p{margin:0;font:400 clamp(17px,1.5vw,20px)/1.6 var(--f-body);color:#d5e8ee}
+.sk-open .btn{min-height:58px;padding:0 36px;font-size:17px}
+.sk-open .sk-skip{background:none;border:0;color:#aab6c2;font:500 14px var(--f-body);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px}
+.sk-player{position:fixed;z-index:40;left:max(12px,env(safe-area-inset-left,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));width:200px;display:grid;gap:8px;filter:drop-shadow(0 14px 30px rgba(0,0,0,.35));transition:transform .4s ease,opacity .4s ease}
+.sk-player iframe{display:block;width:200px;height:200px;border:0;border-radius:12px;background:#000}
+.sk-player .sk-close{min-height:44px;border:0;border-radius:10px;background:var(--navy);color:#fff;font:700 14px var(--f-btn);cursor:pointer}
+/* Bayang: bila tidak di-hover, pemain menyorok ke kiri dan hanya tab kecil kelihatan. Lagu terus dimainkan. */
+.sk-player .sk-tab{position:absolute;right:-48px;bottom:0;width:44px;height:44px;border:0;border-radius:0 12px 12px 0;background:color-mix(in srgb,var(--navy) 80%,transparent);color:#fff;font:600 20px/1 var(--f-head);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s}
+.sk-player.sk-hide{transform:translateX(calc(-100% - max(12px,env(safe-area-inset-left,0px))));filter:none}
+.sk-player.sk-hide .sk-tab{opacity:.75;pointer-events:auto}
+.sk-player.sk-hide .sk-tab:hover{opacity:1}
+.sk-player button:focus-visible,.sk-open button:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+/* Ruang di hujung laman supaya tab tidak menutup butang terakhir. */
+.sk-play body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+@media(prefers-reduced-motion:reduce){.sk-player,.sk-player .sk-tab{transition:none}}
+</style>
+<div class="sk-open" id="sk-open" role="dialog" aria-modal="true" aria-labelledby="sk-t">
+<div class="sk-in">
+<img src="brand/stacked-dark.svg" alt="SuaraKelate" width="260" height="183">
+<p id="sk-t">Suara rakyat Kelantan.</p>
+<button class="btn fill" type="button" id="sk-go">Masuk SuaraKelate &#9835;</button>
+<button class="sk-skip" type="button" id="sk-skip">Masuk tanpa lagu</button>
+</div>
+</div>
+<script>
+{
+const root = document.documentElement, $ = id => document.getElementById(id);
+const SRC = 'https://www.youtube.com/embed/OiTZq3lIZNw?autoplay=1&playsinline=1';
+root.classList.add('sk-on');
+const enter = music => {
+ root.classList.remove('sk-on');
+ $('sk-open').remove();
+ if (!music) return;
+ const w = document.createElement('div');
+ w.className = 'sk-player';
+ w.innerHTML = `<iframe src="${SRC}" title="Lagu SuaraKelate" allow="autoplay; encrypted-media" allowfullscreen></iframe><button class="sk-close" type="button">Tutup lagu</button><button class="sk-tab" type="button" aria-label="Tunjuk pemain lagu">&#9835;</button>`;
+ let t;
+ const hide = (ms) => { clearTimeout(t); t = setTimeout(() => w.classList.add('sk-hide'), ms); };
+ const show = () => { clearTimeout(t); w.classList.remove('sk-hide'); };
+ // Hover dengan tetikus sahaja; sentuhan telefon tidak dikira sebagai hover.
+ w.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(); });
+ w.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hide(700); });
+ w.addEventListener('focusin', show);
+ w.addEventListener('focusout', () => hide(2500));
+ // Telefon tiada hover: tekan tab untuk tunjuk, menyorok semula selepas 6 saat.
+ w.querySelector('.sk-tab').addEventListener('click', () => { show(); hide(6000); });
+ w.querySelector('.sk-close').addEventListener('click', () => { clearTimeout(t); w.remove(); root.classList.remove('sk-play'); });
+ document.body.appendChild(w);
+ hide(3000);
+ root.classList.add('sk-play');
+};
+$('sk-go').addEventListener('click', () => enter(true));
+$('sk-skip').addEventListener('click', () => enter(false));
+$('sk-go').focus({focusVisible: false});
+}
+</script>
 <div class="nav" id="nav"><div class="in">
 <a class="mark" href="#top" aria-label="SuaraKelate, ke atas">
 <img class="ll" src="brand/horizontal.svg" alt="SuaraKelate" width="216" height="64">
