@@ -116,3 +116,6 @@ footer .base i{display:inline-block;width:36px;height:3px;border-radius:2px;back
 .cat+.cat{margin-top:clamp(56px,6vw,88px)}
 .cath{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin:0 0 24px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .cath a{font:500 15px var(--f-body);text-decoration:none}
+.tag.t-infra{background:#14304a}
+.feed:empty{display:none}
+.cat .empty{margin:0;max-width:60ch}
