@@ -106,3 +106,4 @@ footer .base i{display:inline-block;width:36px;height:3px;border-radius:2px;back
  .photo figcaption{padding-inline:20px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.card{transition:none}}
+.sig .orig{display:inline-block;margin-top:10px;font-weight:600;font-size:14.5px}
